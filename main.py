@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 import streamlit as st
 import streamlit.components.v1 as components
 
-st.set_page_config(page_title="Thiệp Sinh Nhật 3D", page_icon="🎂", layout="wide")
+st.set_page_config(page_title="Happy New Year", page_icon="🎂", layout="wide")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 IMG_EXTS = (".jpg", ".jpeg", ".png", ".webp")
@@ -196,7 +196,7 @@ st.markdown(
 
 # --- TÙY CHỈNH THÔNG TIN TẠI ĐÂY ---
 recipient = "Bảo Ngu"
-title_text = "Chúc mừng sinh nhật!"
+title_text = "Happy Birthday!"
 wish = "Chúc bạn tuổi mới thật nhiều niềm vui, sức khỏe và những kỷ niệm đáng nhớ. Cảm ơn vì đã luôn ở đây, năm nay hay mãi về sau."
 secret_code = "0812"
 
