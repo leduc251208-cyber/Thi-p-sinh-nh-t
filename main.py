@@ -198,7 +198,7 @@ st.markdown(
 recipient = "Bảo Ngu"
 title_text = "Happy Birthday!"
 wish = "Chúc bạn tuổi mới thật nhiều niềm vui, sức khỏe và những kỷ niệm đáng nhớ. Cảm ơn vì đã luôn ở đây, năm nay hay mãi về sau."
-secret_code = "0812"
+secret_code = ""
 
 photo_paths = find_all_photos()
 photos_b64 = [prepare_photo_b64(p) for p in photo_paths]
