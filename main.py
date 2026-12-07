@@ -184,10 +184,10 @@ st.markdown(
 )
 
 # --- TÙY CHỈNH THÔNG TIN TẠI ĐÂY ---
-recipient = "Bảo"
+recipient = "Bảo Ngu"
 title_text = "Chúc mừng sinh nhật!"
 wish = "Chúc bạn tuổi mới thật nhiều niềm vui, sức khỏe và những kỷ niệm đáng nhớ. Cảm ơn vì đã luôn ở đây, năm nay hay mãi về sau."
-secret_code = ""
+secret_code = "0812"
 
 photo_paths = find_all_photos()
 photos_b64 = [prepare_photo_b64(p) for p in photo_paths]
@@ -1164,7 +1164,7 @@ else:
           typedWish.textContent += DATA.wish[idx] || "";
           idx++;
           if (idx >= DATA.wish.length) clearInterval(typeTimer);
-        }}, 35);
+        }}, 14);
       }}
 
       function triggerBlowOut() {{
