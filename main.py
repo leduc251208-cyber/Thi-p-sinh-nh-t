@@ -178,6 +178,17 @@ st.markdown(
         height: 0;
         overflow: hidden;
     }
+    div[data-testid="stTextInput"] label p {
+        color: #fef08a !important;
+        font-weight: 700 !important;
+        font-size: 15px !important;
+    }
+    div[data-testid="stTextInput"] input {
+        background-color: rgba(15, 23, 42, 0.85) !important;
+        color: #ffffff !important;
+        border: 1.5px solid rgba(253, 224, 71, 0.5) !important;
+        border-radius: 12px !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
