@@ -236,10 +236,12 @@ if not st.session_state.opened:
             else:
                 st.error("Sai mật mã mất rồi, thử lại nhé!")
 else:
+    music_tag = ""
     if music_file:
         audio_ext = os.path.splitext(music_file)[1].lstrip(".")
         with open(music_file, "rb") as f:
-            st.audio(f.read(), format=f"audio/{audio_ext}", autoplay=True, loop=True)
+            b64_audio = base64.b64encode(f.read()).decode("utf-8")
+        music_tag = f'<audio id="bgMusic" autoplay loop><source src="data:audio/{audio_ext};base64,{b64_audio}" type="audio/{audio_ext}"></audio>'
 
     data_json = json.dumps({
         "name": recipient,
@@ -610,6 +612,7 @@ else:
     </style>
     </head>
     <body>
+    {music_tag}
     <div class="stage">
       <canvas id="c"></canvas>
       <div id="topTitle">
