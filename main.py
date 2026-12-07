@@ -24,11 +24,14 @@ def find_all_photos():
     for fname in sorted(os.listdir(BASE_DIR)):
         if fname.lower().endswith(IMG_EXTS):
             paths.append(os.path.join(BASE_DIR, fname))
-    photos_dir = os.path.join(BASE_DIR, "Photos")
-    if os.path.isdir(photos_dir):
-        for fname in sorted(os.listdir(photos_dir)):
-            if fname.lower().endswith(IMG_EXTS):
-                paths.append(os.path.join(photos_dir, fname))
+    for folder_name in ["photos", "Photos"]:
+        photos_dir = os.path.join(BASE_DIR, folder_name)
+        if os.path.isdir(photos_dir):
+            for fname in sorted(os.listdir(photos_dir)):
+                if fname.lower().endswith(IMG_EXTS):
+                    p = os.path.join(photos_dir, fname)
+                    if p not in paths:
+                        paths.append(p)
     return paths[:8]
 
 def prepare_photo_b64(photo_path, size=(420, 420)):
@@ -45,18 +48,19 @@ st.markdown(
         background: #030511;
         color: #f8fafc;
         font-family: 'Segoe UI', Arial, sans-serif;
-        overflow: hidden;
+        overflow-x: hidden;
+        overflow-y: auto;
     }
     .block-container {
-        padding-top: 0.4rem !important;
-        padding-bottom: 0 !important;
-        padding-left: 0.6rem !important;
-        padding-right: 0.6rem !important;
+        padding-top: 0.2rem !important;
+        padding-bottom: 0.2rem !important;
+        padding-left: 0.4rem !important;
+        padding-right: 0.4rem !important;
         max-width: 100% !important;
     }
     header[data-testid="stHeader"] {
         background: transparent;
-        height: 1.8rem;
+        height: 1.5rem;
     }
     .aurora {
         position: fixed;
@@ -88,10 +92,11 @@ st.markdown(
     }
     .invite-card {
         position: relative;
-        max-width: 580px;
-        margin: 10vh auto 22px auto;
-        padding: 44px 38px 38px 38px;
-        border-radius: 28px;
+        max-width: 560px;
+        width: 92vw;
+        margin: 8vh auto 20px auto;
+        padding: 36px 24px 32px 24px;
+        border-radius: 26px;
         background: rgba(12, 18, 38, 0.72);
         backdrop-filter: blur(20px);
         border: 2px solid rgba(253, 224, 71, 0.55);
@@ -101,12 +106,13 @@ st.markdown(
             inset 0 0 30px rgba(253, 224, 71, 0.08);
         text-align: center;
         z-index: 2;
+        box-sizing: border-box;
     }
     .invite-badge {
         display: inline-block;
-        padding: 6px 18px;
+        padding: 6px 16px;
         border-radius: 999px;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 700;
         letter-spacing: 1.5px;
         text-transform: uppercase;
@@ -114,11 +120,11 @@ st.markdown(
         background: rgba(253, 224, 71, 0.14);
         border: 1px solid rgba(253, 224, 71, 0.45);
         box-shadow: 0 0 16px rgba(253, 224, 71, 0.25);
-        margin-bottom: 16px;
+        margin-bottom: 14px;
     }
     .invite-icon {
-        font-size: 66px;
-        margin-bottom: 10px;
+        font-size: 58px;
+        margin-bottom: 8px;
         display: inline-block;
         animation: floatIcon 2.6s ease-in-out infinite;
         filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.85));
@@ -128,21 +134,21 @@ st.markdown(
         50% { transform: translateY(-12px) rotate(3deg); }
     }
     .invite-title {
-        font-size: 35px;
+        font-size: clamp(24px, 6vw, 35px);
         font-weight: 800;
         background: linear-gradient(90deg, #fef08a, #f472b6, #38bdf8, #fef08a);
         background-size: 200% auto;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         animation: shineText 3.5s linear infinite;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
     }
     @keyframes shineText {
         to { background-position: 200% center; }
     }
     .invite-sub {
-        font-size: 15.5px;
-        line-height: 1.6;
+        font-size: 14.5px;
+        line-height: 1.55;
         color: #e2e8f0;
     }
     div.stButton > button {
@@ -151,10 +157,10 @@ st.markdown(
         background: linear-gradient(135deg, #fde047 0%, #fb7185 50%, #a855f7 100%) !important;
         color: #ffffff !important;
         font-weight: 700 !important;
-        font-size: 17px !important;
+        font-size: 16px !important;
         border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
         border-radius: 999px !important;
-        padding: 14px 30px !important;
+        padding: 13px 26px !important;
         animation: pulseBtn 2s infinite !important;
         transition: transform 0.2s ease !important;
     }
@@ -211,7 +217,7 @@ if not st.session_state.opened:
             <div class="invite-icon">🎂</div>
             <div class="invite-title">Thiệp Sinh Nhật Gửi {recipient}</div>
             <div class="invite-sub">
-                Một bầu trời Ngân Hà, bánh kem hạt 3D điều khiển bằng cử chỉ tay,<br>
+                Một bầu trời Ngân Hà, bánh kem hạt 3D điều khiển bằng tay,<br>
                 thổi nến bằng micro và pháo hoa điều ước đang chờ bạn mở ra!
             </div>
         </div>
@@ -247,6 +253,7 @@ else:
     <html>
     <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
     <style>
       html, body {{
@@ -285,37 +292,38 @@ else:
       }}
       #topTitle {{
         position: absolute;
-        top: 4%;
+        top: 3%;
         text-align: center;
         opacity: 0;
         transition: opacity 0.8s ease;
         pointer-events: none;
         z-index: 5;
+        width: 94vw;
       }}
       #topTitle h1 {{
         margin: 0;
-        font-size: 42px;
+        font-size: clamp(24px, 5.5vw, 42px);
         font-weight: 700;
         color: #fef08a;
         text-shadow: 0 0 22px rgba(244, 114, 182, 0.85);
       }}
       #topTitle p {{
         margin: 4px 0 0 0;
-        font-size: 20px;
+        font-size: clamp(15px, 3.6vw, 20px);
         font-weight: 600;
         color: #bae6fd;
         text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
       }}
       #camBox {{
         position: absolute;
-        top: 16px;
-        left: 16px;
-        width: 184px;
+        top: 10px;
+        left: 10px;
+        width: 144px;
         background: rgba(15, 23, 42, 0.82);
         border: 1.5px solid rgba(56, 189, 248, 0.65);
-        border-radius: 14px;
-        padding: 6px;
-        box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+        border-radius: 12px;
+        padding: 5px;
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
         display: none;
         z-index: 25;
         text-align: center;
@@ -324,22 +332,22 @@ else:
         display: none;
       }}
       #camPreview {{
-        width: 172px;
-        height: 128px;
-        border-radius: 10px;
+        width: 134px;
+        height: 100px;
+        border-radius: 8px;
         transform: scaleX(-1);
         background: #020617;
         display: block;
       }}
       #camStatus {{
-        font-size: 11px;
+        font-size: 10px;
         color: #bae6fd;
-        margin-top: 5px;
+        margin-top: 4px;
         font-weight: 600;
       }}
       #controlsBar {{
         position: absolute;
-        bottom: 14px;
+        bottom: 12px;
         left: 50%;
         transform: translateX(-50%);
         display: flex;
@@ -356,7 +364,7 @@ else:
         display: flex;
         align-items: center;
         gap: 6px;
-        background: rgba(15, 23, 42, 0.72);
+        background: rgba(15, 23, 42, 0.75);
         backdrop-filter: blur(10px);
         padding: 4px 8px;
         border-radius: 999px;
@@ -410,17 +418,51 @@ else:
       }}
       #hintText {{
         position: absolute;
-        bottom: 76px;
+        bottom: 66px;
         font-size: 13px;
         color: #fde68a;
         background: rgba(15, 23, 42, 0.65);
-        padding: 5px 16px;
+        padding: 5px 14px;
         border-radius: 999px;
         opacity: 0;
         transition: opacity 0.8s ease;
         pointer-events: none;
         z-index: 5;
+        text-align: center;
+        max-width: 92vw;
       }}
+
+      /* Tối ưu riêng cho màn hình điện thoại */
+      @media (max-width: 768px) {{
+        #controlsBar {{
+          flex-wrap: wrap;
+          gap: 6px;
+          bottom: 10px;
+          width: 96vw;
+        }}
+        .fancy-btn {{
+          padding: 7px 11px;
+          font-size: 11.5px;
+        }}
+        #wishFwInput {{
+          width: 135px;
+          font-size: 12.5px;
+          padding: 4px 6px;
+        }}
+        #hintText {{
+          bottom: 98px;
+          font-size: 11px;
+          padding: 4px 10px;
+        }}
+        .polaroid {{
+          width: 135px !important;
+          padding: 8px 8px 22px 8px !important;
+        }}
+        .polaroid img, .polaroid .placeholder {{
+          height: 145px !important;
+        }}
+      }}
+
       #wishOverlay {{
         position: absolute;
         inset: 0;
@@ -439,10 +481,10 @@ else:
         pointer-events: auto;
       }}
       .wish-card {{
-        width: min(520px, 90vw);
+        width: min(480px, 88vw);
         background: rgba(255, 255, 255, 0.96);
         border-radius: 24px;
-        padding: 34px 30px;
+        padding: 28px 22px;
         text-align: center;
         box-shadow: 0 0 50px rgba(244, 114, 182, 0.35), 0 24px 60px rgba(0, 0, 0, 0.45);
         transform: scale(0.92);
@@ -452,14 +494,14 @@ else:
         transform: scale(1);
       }}
       .wish-card h2 {{
-        margin: 0 0 14px 0;
-        font-size: 26px;
+        margin: 0 0 12px 0;
+        font-size: 24px;
         color: #be185d;
       }}
       .wish-card p {{
-        margin: 0 0 24px 0;
-        font-size: 16px;
-        line-height: 1.65;
+        margin: 0 0 22px 0;
+        font-size: 15px;
+        line-height: 1.6;
         color: #374151;
         min-height: 60px;
       }}
@@ -482,13 +524,13 @@ else:
       .marquee-wrap {{
         width: 100vw;
         overflow: hidden;
-        padding: 40px 0 24px 0;
-        margin-top: 24px;
+        padding: 30px 0 18px 0;
+        margin-top: 20px;
       }}
       .marquee-track {{
         display: flex;
         align-items: center;
-        gap: 28px;
+        gap: 22px;
         width: max-content;
         animation: scrollLeftToRight 22s linear infinite;
       }}
@@ -554,10 +596,10 @@ else:
         pointer-events: auto;
       }}
       #zoomModal img {{
-        max-width: 78vw;
-        max-height: 78vh;
+        max-width: 84vw;
+        max-height: 76vh;
         border-radius: 16px;
-        border: 12px solid #ffffff;
+        border: 10px solid #ffffff;
         box-shadow: 0 0 50px rgba(244, 114, 182, 0.45);
         transform: scale(0.85);
         transition: transform 0.3s ease;
@@ -581,14 +623,14 @@ else:
         <div id="camStatus">Đang nhận diện tay...</div>
       </div>
 
-      <div id="hintText">🖱️ Kéo (hoặc dùng tay) xoay bánh 3D • ✊ Nắm tay / chạm bánh để thổi nến</div>
+      <div id="hintText">🖱️ Kéo (hoặc dùng tay) xoay bánh • ✊ Nắm tay / chạm bánh để thổi nến</div>
 
       <div id="controlsBar">
-        <button class="fancy-btn cyan" id="handBtn">✋ Điều khiển bằng Tay</button>
-        <button class="fancy-btn cyan" id="micBtn">🎤 Thổi nến Micro</button>
+        <button class="fancy-btn cyan" id="handBtn">✋ Điều khiển Tay</button>
+        <button class="fancy-btn cyan" id="micBtn">🎤 Thổi Micro</button>
         <button class="fancy-btn" id="drawModeBtn">✏️ Vẽ pháo hoa</button>
         <div class="glass-pill">
-          <input id="wishFwInput" type="text" maxlength="24" placeholder="Gõ điều ước lên bầu trời..." />
+          <input id="wishFwInput" type="text" maxlength="24" placeholder="Gõ điều ước..." />
           <button class="fancy-btn gold" id="shootTextBtn">✨ Bắn chữ</button>
         </div>
       </div>
@@ -605,7 +647,7 @@ else:
         <div class="marquee-wrap">
           <div class="marquee-track" id="marqueeTrack"></div>
         </div>
-        <button class="fancy-btn gold" id="backCakeBtn" style="margin-bottom: 62px;">🎂 Quay lại Bánh sinh nhật</button>
+        <button class="fancy-btn gold" id="backCakeBtn" style="margin-bottom: 92px;">🎂 Quay lại Bánh sinh nhật</button>
       </div>
 
       <div id="zoomModal">
@@ -739,16 +781,16 @@ else:
       }}
       const BALLOON_COLORS = ["#ff4d6d", "#38bdf8", "#fde047", "#c084fc", "#4ade80", "#fb923c", "#f472b6"];
       const balloons = Array.from({{ length: 28 }}, (_, i) => ({{
-        x: 40 + (i * (W / 28)) + (Math.random() - 0.5) * 40,
+        rx: (i + 0.5) / 28,
         y: H + 40 + Math.random() * 520,
         vy: 0.75 + Math.random() * 0.75,
         sway: Math.random() * Math.PI * 2,
-        r: 18 + Math.random() * 14,
+        r: 16 + Math.random() * 12,
         color: BALLOON_COLORS[i % BALLOON_COLORS.length]
       }}));
 
       const lanterns = Array.from({{ length: 12 }}, (_, i) => ({{
-        x: 80 + i * 115,
+        rx: (i + 0.5) / 12,
         y: HORIZON_Y - 20 + Math.random() * 240,
         vy: 0.36 + Math.random() * 0.28,
         sway: Math.random() * Math.PI * 2,
@@ -760,11 +802,11 @@ else:
       const FW_COLORS = ["#ff4d6d", "#fde047", "#4ade80", "#38bdf8", "#c084fc", "#fb923c", "#f472b6"];
 
       function launchFirework(customX = null, customY = null, customKind = null) {{
-        const tx = customX !== null ? customX : 140 + Math.random() * (W - 280);
-        const ty = customY !== null ? customY : 80 + Math.random() * 200;
+        const tx = customX !== null ? customX : (W * 0.15) + Math.random() * (W * 0.7);
+        const ty = customY !== null ? customY : (H * 0.12) + Math.random() * (H * 0.25);
         const startY = HORIZON_Y - 10;
-        const startX = tx + (Math.random() - 0.5) * 110;
-        const distY = Math.max(120, startY - ty);
+        const startX = tx + (Math.random() - 0.5) * 90;
+        const distY = Math.max(100, startY - ty);
         const vy = -Math.sqrt(2 * 0.25 * distY);
         const steps = Math.abs(vy / 0.25);
         shells.push({{
@@ -779,15 +821,16 @@ else:
         flashes.push({{ x, y, color, life: 1.0 }});
         const color2 = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
         const count = kind === 2 ? 110 : 145;
+        const fwScale = Math.min(1, W / 550);
         for (let i = 0; i < count; i++) {{
           if (kind === 2) {{
             const t = (Math.PI * 2 * i) / count;
             const hx = 16 * Math.pow(Math.sin(t), 3);
             const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-            sparks.push({{ x, y, vx: hx * 0.65, vy: hy * 0.65, life: 1.0, decay: 0.011, gravity: 0.06, color: "#ff4d6d", trail: [] }});
+            sparks.push({{ x, y, vx: hx * 0.65 * fwScale, vy: hy * 0.65 * fwScale, life: 1.0, decay: 0.011, gravity: 0.06, color: "#ff4d6d", trail: [] }});
           }} else {{
             const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-            const spd = 6.5 + Math.random() * 8.5;
+            const spd = (6.5 + Math.random() * 8.5) * fwScale;
             sparks.push({{
               x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd * 0.85,
               life: 1.0, decay: 0.012 + Math.random() * 0.007, gravity: 0.13,
@@ -798,7 +841,7 @@ else:
         if (kind !== 2) {{
           for (let i = 0; i < 36; i++) {{
             const ang = (Math.PI * 2 * i) / 36;
-            const spd = 2.6 + Math.random() * 3.2;
+            const spd = (2.6 + Math.random() * 3.2) * fwScale;
             sparks.push({{ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd * 0.85, life: 1.0, decay: 0.015, gravity: 0.1, color: color2, trail: [] }});
           }}
         }}
@@ -809,7 +852,7 @@ else:
         tc.width = 1000; tc.height = 180;
         const tctx = tc.getContext("2d");
         tctx.fillStyle = "#ffffff";
-        const fSize = text.length > 14 ? 54 : 74;
+        const fSize = Math.min(72, Math.floor((W * 0.85) / Math.max(5, text.length * 0.65)));
         tctx.font = `bold ${{fSize}}px 'Segoe UI', Arial, sans-serif`;
         tctx.textAlign = "center";
         tctx.textBaseline = "middle";
@@ -829,15 +872,14 @@ else:
       function launchTextFirework(text) {{
         const clean = text.trim();
         if (!clean) return;
-        const tx = W / 2 + (Math.random() - 0.5) * 160;
+        const tx = W / 2;
         const ty = H * 0.27;
         const startY = HORIZON_Y - 10;
-        const distY = Math.max(120, startY - ty);
+        const distY = Math.max(100, startY - ty);
         const vy = -Math.sqrt(2 * 0.25 * distY);
         textShells.push({{
           x: W / 2, y: startY,
-          vx: (tx - W / 2) / Math.abs(vy / 0.25),
-          vy, ty, text: clean, trail: []
+          vx: 0, vy, ty, text: clean, trail: []
         }});
       }}
 
@@ -948,18 +990,19 @@ else:
         drawMode = !drawMode;
         drawModeBtn.classList.toggle("active-draw", drawMode);
         canvas.classList.toggle("draw-mode", drawMode);
-        drawModeBtn.textContent = drawMode ? "✏️ Đang bật Vẽ (kéo trên trời)" : "✏️ Vẽ pháo hoa";
+        drawModeBtn.textContent = drawMode ? "✏️ Đang bật Vẽ" : "✏️ Vẽ pháo hoa";
       }});
 
       function project3D(px, py, pz) {{
+        const cakeScale = Math.min(1, W / 500, H / 560);
         const cosR = Math.cos(rotY), sinR = Math.sin(rotY);
         const cosT = Math.cos(tiltX), sinT = Math.sin(tiltX);
         const rx = px * cosR - pz * sinR;
         const rz = px * sinR + pz * cosR;
         const ty = py * cosT - rz * sinT;
         const tz = py * sinT + rz * cosT;
-        const persp = FOV / (FOV + tz);
-        return {{ sx: W / 2 + rx * persp, sy: H * 0.54 + ty * persp, persp, tz }};
+        const persp = (FOV / (FOV + tz)) * cakeScale;
+        return {{ sx: W / 2 + rx * persp, sy: H * 0.5 + ty * persp, persp, tz }};
       }}
 
       let mode = "ASSEMBLE";
@@ -968,14 +1011,13 @@ else:
       let micLevel = 0;
       let micStream = null, micAnalyser = null, micData = null;
 
-      // --- CỬ CHỈ TAY SIÊU MƯỢT 60 FPS ---
       let handActive = false, handStream = null, handsModel = null, handDetecting = false;
       let handSeen = false, lastBurst = 0, fistFrames = 0;
       let targetRotY = 0, targetTiltX = 0.45;
       let rawCursorX = W / 2, rawCursorY = H / 2;
       let smoothCursorX = W / 2, smoothCursorY = H / 2;
       let prevDrawX = null, prevDrawY = null;
-      let activeGesture = "NONE"; // ROTATE, DRAW, HEART, BURST, FIST
+      let activeGesture = "NONE";
 
       function pDist(a, b) {{
         return Math.hypot(a.x - b.x, a.y - b.y);
@@ -1003,7 +1045,7 @@ else:
           handSeen = false;
           activeGesture = "NONE";
           camBox.style.display = "none";
-          handBtn.textContent = "✋ Điều khiển bằng Tay";
+          handBtn.textContent = "✋ Điều khiển Tay";
           handBtn.classList.remove("active-draw");
           if (handStream) {{
             handStream.getTracks().forEach((tr) => tr.stop());
@@ -1012,17 +1054,17 @@ else:
           return;
         }}
         if (typeof Hands === "undefined") {{
-          handBtn.textContent = "❌ Chưa tải được AI Hand Tracking";
+          handBtn.textContent = "❌ Chưa tải được AI Hand";
           return;
         }}
         try {{
-          handBtn.textContent = "⏳ Đang mở Camera...";
-          handStream = await navigator.mediaDevices.getUserMedia({{ video: {{ width: 320, height: 240 }} }});
+          handBtn.textContent = "⏳ Đang mở Cam...";
+          handStream = await navigator.mediaDevices.getUserMedia({{ video: {{ width: 320, height: 240, facingMode: "user" }} }});
           camVideo.srcObject = handStream;
           await camVideo.play();
           camBox.style.display = "block";
           handActive = true;
-          handBtn.textContent = "✋ Tắt Camera tay";
+          handBtn.textContent = "✋ Tắt Cam tay";
           handBtn.classList.add("active-draw");
 
           if (!handsModel) {{
@@ -1048,7 +1090,6 @@ else:
                   camCtx.fill();
                 }}
 
-                // Đo khoảng cách tới cổ tay lm[0] để nhận diện chuẩn khi xoay/nghiêng tay
                 const indexUp = pDist(lm[8], lm[0]) > pDist(lm[6], lm[0]) * 1.12;
                 const midUp = pDist(lm[12], lm[0]) > pDist(lm[10], lm[0]) * 1.12;
                 const ringUp = pDist(lm[16], lm[0]) > pDist(lm[14], lm[0]) * 1.12;
@@ -1067,15 +1108,15 @@ else:
                     activeGesture = "DRAW";
                     rawCursorX = (1 - lm[8].x) * W;
                     rawCursorY = lm[8].y * H;
-                    camStatus.textContent = "☝️ 1 ngón: Vẽ dải sáng mượt!";
+                    camStatus.textContent = "☝️ 1 ngón: Vẽ dải sáng!";
                   }} else if (upCount === 2 && indexUp && midUp) {{
                     activeGesture = "HEART";
                     rawCursorX = (1 - lm[9].x) * W;
                     rawCursorY = lm[9].y * H;
-                    camStatus.textContent = "✌️ 2 ngón: Pháo hoa Trái Tim!";
+                    camStatus.textContent = "✌️ 2 ngón: Trái Tim!";
                     const now = performance.now();
                     if (now - lastBurst > 550) {{
-                      launchFirework(smoothCursorX, Math.min(smoothCursorY, HORIZON_Y - 120), 2);
+                      launchFirework(smoothCursorX, Math.min(smoothCursorY, HORIZON_Y - 100), 2);
                       lastBurst = now;
                     }}
                   }} else if (upCount === 5) {{
@@ -1085,7 +1126,7 @@ else:
                     camStatus.textContent = "🖐️ 5 ngón: Bắn pháo hoa!";
                     const now = performance.now();
                     if (now - lastBurst > 420) {{
-                      launchFirework(smoothCursorX, Math.min(smoothCursorY, HORIZON_Y - 120));
+                      launchFirework(smoothCursorX, Math.min(smoothCursorY, HORIZON_Y - 100));
                       lastBurst = now;
                     }}
                   }} else {{
@@ -1095,7 +1136,7 @@ else:
                     rawCursorY = lm[9].y * H;
                     targetRotY = (0.5 - lm[9].x) * Math.PI * 2.4;
                     targetTiltX = Math.max(-0.1, Math.min(1.05, lm[9].y * 1.15));
-                    camStatus.textContent = "✋ Di chuyển: Xoay bánh 3D";
+                    camStatus.textContent = "✋ Xoay bánh 3D";
                   }}
                 }}
               }} else {{
@@ -1103,12 +1144,12 @@ else:
                 activeGesture = "NONE";
                 prevDrawX = null;
                 fistFrames = 0;
-                camStatus.textContent = "👀 Đưa bàn tay vào trước Camera";
+                camStatus.textContent = "👀 Đưa tay vào Cam";
               }}
             }});
           }}
         }} catch (err) {{
-          handBtn.textContent = "❌ Không mở được Camera";
+          handBtn.textContent = "❌ Lỗi mở Cam";
         }}
       }});
 
@@ -1157,11 +1198,11 @@ else:
           micAnalyser.fftSize = 256;
           src.connect(micAnalyser);
           micData = new Uint8Array(micAnalyser.frequencyBinCount);
-          micBtn.textContent = "🌬️ Hãy thổi mạnh vào micro...";
+          micBtn.textContent = "🌬️ Thổi vào mic...";
           micBtn.classList.remove("cyan");
           micBtn.classList.add("gold");
         }} catch (err) {{
-          micBtn.textContent = "❌ Không mở được Micro";
+          micBtn.textContent = "❌ Lỗi Micro";
         }}
       }});
 
@@ -1195,8 +1236,8 @@ else:
         isDragging = false;
         prevDrawX = null;
         if (!drawMode && dragMoved < 10 && mode === "ASSEMBLE" && tick > 65) {{
-          const dist = Math.hypot(e.clientX - W / 2, e.clientY - H * 0.54);
-          if (dist < 230) triggerBlowOut();
+          const dist = Math.hypot(e.clientX - W / 2, e.clientY - H * 0.5);
+          if (dist < Math.min(230, W * 0.45)) triggerBlowOut();
         }}
       }});
 
@@ -1213,7 +1254,7 @@ else:
         tick = 0;
         fistFrames = 0;
         micBtn.style.display = "inline-block";
-        micBtn.textContent = "🎤 Thổi nến Micro";
+        micBtn.textContent = "🎤 Thổi Micro";
         micBtn.classList.remove("gold");
         micBtn.classList.add("cyan");
       }});
@@ -1222,7 +1263,6 @@ else:
 
       function loop() {{
         tick++;
-        // Làm mượt chuyển động tay ở 60 FPS
         if (handActive && handSeen) {{
           smoothCursorX += (rawCursorX - smoothCursorX) * 0.25;
           smoothCursorY += (rawCursorY - smoothCursorY) * 0.25;
@@ -1291,16 +1331,16 @@ else:
 
         for (const ln of lanterns) {{
           ln.y -= ln.vy;
-          if (ln.y < -30) {{ ln.y = HORIZON_Y - 10; ln.x = 80 + Math.random() * (W - 160); }}
-          const lx = ln.x + Math.sin(tick * 0.02 + ln.sway) * 10;
+          if (ln.y < -30) {{ ln.y = HORIZON_Y - 10; ln.rx = Math.random(); }}
+          const lx = ln.rx * W + Math.sin(tick * 0.02 + ln.sway) * 10;
           drawGlowPx(lx, ln.y, "#fb923c", 16 * ln.scale, 0.28);
           drawGlowPx(lx, ln.y, "#fde047", 7.5 * ln.scale, 0.9);
         }}
 
         for (const b of balloons) {{
           b.y -= b.vy;
-          if (b.y < -80) {{ b.y = H + 60; b.x = 70 + Math.random() * (W - 140); }}
-          const bx = b.x + Math.sin(tick * 0.025 + b.sway) * 14;
+          if (b.y < -80) {{ b.y = H + 60; b.rx = Math.random(); }}
+          const bx = b.rx * W + Math.sin(tick * 0.025 + b.sway) * 14;
           for (const pt of balloonTemplate) {{
             drawGlowPx(bx + pt.nx * b.r, b.y + pt.ny * b.r, pt.isSpec ? "#ffffff" : b.color, pt.isSpec ? 4.5 : 3.2, pt.isSpec ? 0.95 : 0.35 + pt.light * 0.5);
           }}
@@ -1379,7 +1419,6 @@ else:
           }}
         }}
 
-        // Con trỏ ánh sáng đi theo tay trên bầu trời
         if (handActive && handSeen && activeGesture !== "FIST") {{
           drawGlowPx(smoothCursorX, smoothCursorY, "#ffffff", 14, 0.95);
           drawGlowPx(smoothCursorX, smoothCursorY, "#38bdf8", 24, 0.45);
@@ -1396,7 +1435,7 @@ else:
           for (let k = 0; k < 44; k++) {{
             const a = (Math.PI * 2 * k) / 44 + tick * 0.01;
             const pr = project3D(beatR * Math.cos(a), 78, beatR * Math.sin(a));
-            drawGlowPx(pr.sx, pr.sy, k % 2 === 0 ? "#38bdf8" : "#f472b6", 4.5, 0.55);
+            drawGlowPx(pr.sx, pr.sy, k % 2 === 0 ? "#38bdf8" : "#f472b6", 4.5 * pr.persp, 0.55);
           }}
 
           for (const p of particles) {{
@@ -1433,4 +1472,4 @@ else:
     </body>
     </html>
     """
-    components.html(html_code, height=840)
+    components.html(html_code, height=650)
