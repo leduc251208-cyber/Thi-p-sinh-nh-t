@@ -24,7 +24,7 @@ def find_all_photos():
     for fname in sorted(os.listdir(BASE_DIR)):
         if fname.lower().endswith(IMG_EXTS):
             paths.append(os.path.join(BASE_DIR, fname))
-    photos_dir = os.path.join(BASE_DIR, "photos")
+    photos_dir = os.path.join(BASE_DIR, "Photos")
     if os.path.isdir(photos_dir):
         for fname in sorted(os.listdir(photos_dir)):
             if fname.lower().endswith(IMG_EXTS):
